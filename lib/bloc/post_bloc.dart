@@ -5,10 +5,14 @@ import 'package:api_new/api_service.dart';
 
 class PostBloc extends Bloc <PostEvent,PostState>{
   PostBloc(): super(PostInitial()){
-    on<FetchPosts>(((event, emit) async{
+    on<FetchPosts>((event, emit) async{
         emit(PostLoading());
+        try{
         final posts = await fetchPosts();
         emit(PostLoaded(posts: posts));
-    }));
+        }catch(e){
+          emit(PostError(message : e.toString()));
+        }
+    });
   }
 }
